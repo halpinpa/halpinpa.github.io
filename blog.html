@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Corin Halpin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Corin Halpin</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="research.html">Research</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>Posts &amp; Updates</h2>
+            <div id="posts-container" class="posts-grid">
+                <p>Loading posts...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Corin Halpin &bull; Built for GitHub Pages</p>
+    </footer>
+
+    <script>
+        async function loadPosts() {
+            const container = document.getElementById('posts-container');
+            try {
+                const response = await fetch('posts.json');
+                const posts = await response.json();
+
+                if (posts.length === 0) {
+                    container.innerHTML = '<p>No posts yet.</p>';
+                    return;
+                }
+
+                container.innerHTML = posts.map(post => `
+                    <article class="post-card">
+                        <div class="post-meta">
+                            <span class="post-date">${post.date}</span>
+                            ${post.tag ? `<span class="post-tag">${post.tag}</span>` : ''}
+                        </div>
+                        <h3>${post.title}</h3>
+                        <p>${post.content}</p>
+                        ${post.link ? `<a href="${post.link}" class="read-more" target="_blank">Read more &rarr;</a>` : ''}
+                    </article>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = '<p>Could not load posts. Make sure posts.json exists in the repository.</p>';
+            }
+        }
+
+        loadPosts();
+    </script>
+
+</body>
+</html>
