@@ -199,3 +199,37 @@ footer {
     border-top: 1px solid var(--border);
     margin-top: 3rem;
 }
+
+nav a.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container {
+    flex: 1;
+    width: 100%;
+}
+
+/* Embedded Google Form */
+.section-intro {
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+}
+
+.form-embed-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.form-embed-wrapper iframe {
+    display: block;
+    width: 100%;
+    border: none;
+}
