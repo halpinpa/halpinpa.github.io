@@ -108,6 +108,9 @@ nav a.active {
 
 /* Banner */
 .banner {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
     background: linear-gradient(135deg, #1e293b 0%, #334155 60%, #7f1d1d 100%);
     color: #ffffff;
     padding: 4.5rem 1.5rem;
@@ -133,6 +136,20 @@ nav a.active {
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 500;
+}
+
+#walk-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
 }
 
 /* Main Content */
