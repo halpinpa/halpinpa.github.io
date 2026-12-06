@@ -311,11 +311,18 @@ main.container {
     color: #15803d;
 }
 
-/* Right-side nav + Lancaster shield */
-.nav-right {
+.nav-container {
+    width: 100%;
+    padding: 0.85rem 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 0.9rem;
 }
 
 .uni-logo-link {
