@@ -229,6 +229,13 @@ h2 {
     display: block;
 }
 
+.post-caption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    font-style: italic;
+}
+
 /* Contact & Footer */
 .contact-list {
     list-style: none;
