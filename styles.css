@@ -37,20 +37,24 @@ body {
 .nav-container {
     width: 100%;
     padding: 0.75rem 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(auto, 900px) 1fr;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-center {
+    width: 100%;
+    padding: 0 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.nav-left {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
 .uni-logo-link {
     display: flex;
     align-items: center;
+    justify-self: start;
 }
 
 .uni-logo {
@@ -86,6 +90,20 @@ nav a.active {
 
 nav a.active {
     font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .nav-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .nav-center {
+        padding: 0;
+        width: auto;
+        gap: 1rem;
+    }
 }
 
 /* Banner */
