@@ -54,25 +54,29 @@
     function animate() {
         ctx.clearRect(0, 0, width, height);
 
+        const stepsPerFrame = 2;
         const stepX = 4;
         const stepY = 5;
         const margin = 12;
         let anyActive = false;
 
         for (const walk of walks) {
-            if (!walk.done) {
-                anyActive = true;
-                const last = walk.points[walk.points.length - 1];
-                const nextX = last.x + stepX;
-                const delta = Math.random() < 0.5 ? -stepY : stepY;
-                let nextY = last.y + delta;
+            for (let s = 0; s < stepsPerFrame; s++) {
+                if (!walk.done) {
+                    anyActive = true;
+                    const last = walk.points[walk.points.length - 1];
+                    const nextX = last.x + stepX;
+                    const delta = Math.random() < 0.5 ? -stepY : stepY;
+                    let nextY = last.y + delta;
 
-                if (nextY < margin) nextY = margin + stepY;
-                if (nextY > height - margin) nextY = height - margin - stepY;
+                    if (nextY < margin) nextY = margin + stepY;
+                    if (nextY > height - margin) nextY = height - margin - stepY;
 
-                walk.points.push({ x: nextX, y: nextY });
-                if (nextX >= width) {
-                    walk.done = true;
+                    walk.points.push({ x: nextX, y: nextY });
+                    if (nextX >= width) {
+                        walk.done = true;
+                        break;
+                    }
                 }
             }
 
