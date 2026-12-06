@@ -58,5 +58,14 @@
         <p>&copy; 2026 Corin Halpin-Parr </p>
     </footer>
 
+    <script>
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+
 </body>
 </html>
