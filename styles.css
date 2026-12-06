@@ -310,3 +310,26 @@ main.container {
 .form-status.success {
     color: #15803d;
 }
+
+/* Right-side nav + Lancaster shield */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.uni-logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.uni-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+    transition: opacity 0.15s ease;
+}
+
+.uni-logo:hover {
+    opacity: 0.85;
+}
