@@ -19,6 +19,9 @@ body {
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Navbar */
@@ -28,15 +31,32 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+    width: 100%;
 }
 
 .nav-container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.uni-logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.uni-logo {
+    height: 36px;
+    width: auto;
+    display: block;
 }
 
 .logo {
@@ -59,8 +79,13 @@ nav a {
     font-size: 0.95rem;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     color: var(--primary);
+}
+
+nav a.active {
+    font-weight: 700;
 }
 
 /* Banner */
@@ -95,11 +120,13 @@ nav a:hover {
 /* Main Content */
 .container {
     max-width: 900px;
+    width: 100%;
     margin: 2.5rem auto;
     padding: 0 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    flex: 1;
 }
 
 .card, .post-card {
@@ -191,50 +218,6 @@ h2 {
     text-decoration: underline;
 }
 
-footer {
-    text-align: center;
-    padding: 2rem 1rem;
-    color: var(--muted);
-    font-size: 0.9rem;
-    border-top: 1px solid var(--border);
-    margin-top: 3rem;
-}
-
-nav a.active {
-    color: var(--primary);
-    font-weight: 700;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-main.container {
-    flex: 1;
-    width: 100%;
-}
-
-/* Embedded Google Form */
-.section-intro {
-    margin-bottom: 1.25rem;
-    color: var(--muted);
-}
-
-.form-embed-wrapper {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 6px;
-}
-
-.form-embed-wrapper iframe {
-    display: block;
-    width: 100%;
-    border: none;
-}
-
-/* Contact Form */
 .section-intro {
     margin-bottom: 1.5rem;
     color: var(--muted);
@@ -311,32 +294,11 @@ main.container {
     color: #15803d;
 }
 
-.nav-container {
-    width: 100%;
-    padding: 0.85rem 1.75rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nav-left {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-}
-
-.uni-logo-link {
-    display: flex;
-    align-items: center;
-}
-
-.uni-logo {
-    height: 36px;
-    width: auto;
-    display: block;
-    transition: opacity 0.15s ease;
-}
-
-.uni-logo:hover {
-    opacity: 0.85;
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
 }
