@@ -54,7 +54,7 @@
     function animate() {
         ctx.clearRect(0, 0, width, height);
 
-        const stepsPerFrame = 2;
+        const stepsPerFrame = 3;
         const stepX = 4;
         const stepY = 5;
         const margin = 12;
